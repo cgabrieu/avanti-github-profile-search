@@ -1,0 +1,18 @@
+.container {
+  width: 710px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-result-bg);
+  border-radius: 10px;
+  padding: 17px 101px;
+}
+
+.message {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 27px;
+  color: var(--color-error);
+  text-align: center;
+}

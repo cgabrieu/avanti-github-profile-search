@@ -3,6 +3,7 @@ import Layout from './components/Layout/Layout';
 import Header from './components/Header/Header';
 import SearchBar from './components/SearchBar/SearchBar';
 import UserCard from './components/UserCard/UserCard';
+import ErrorMessage from './components/ErrorMessage/ErrorMessage';
 import { fetchGitHubUser } from './services/githubApi';
 import type { GitHubUser } from './types/github';
 
@@ -43,7 +44,9 @@ function App() {
       <SearchBar onSearch={handleSearch} isLoading={loading} />
 
       {loading && <p style={{ color: 'white' }}>Carregando...</p>}
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+      {error && (
+        <ErrorMessage message="Nenhum perfil foi encontrado com esse nome de usuário. Tente novamente" />
+      )}
       {user && <UserCard user={user} />}
     </Layout>
   );
