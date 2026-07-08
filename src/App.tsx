@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Layout from './components/Layout/Layout';
 import Header from './components/Header/Header';
 import SearchBar from './components/SearchBar/SearchBar';
+import UserCard from './components/UserCard/UserCard';
 import { fetchGitHubUser } from './services/githubApi';
 import type { GitHubUser } from './types/github';
 
@@ -43,9 +44,7 @@ function App() {
 
       {loading && <p style={{ color: 'white' }}>Carregando...</p>}
       {error && <p style={{ color: 'red' }}>{error}</p>}
-      {user && (
-        <pre style={{ color: 'white' }}>{JSON.stringify(user, null, 2)}</pre>
-      )}
+      {user && <UserCard user={user} />}
     </Layout>
   );
 }
