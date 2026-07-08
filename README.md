@@ -1,73 +1,87 @@
-# React + TypeScript + Vite
+## Avanti - GitHub Profile Search take home
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação de busca de perfis do Github desenvolvida como teste técnico.
 
-Currently, two official plugins are available:
+🔗 **Demo:** [avanti-github.cgabrieu.online](https://avanti-github.cgabrieu.online)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Tecnologias
 
-## React Compiler
+- React 19
+- TypeScript
+- Vite
+- CSS Modules
+- [API pública do GitHub](https://docs.github.com/en/rest/users/users)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Estrutura
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```
+.
+├── index.html
+├── public/
+│   └── favicon.svg
+├── src/
+│   ├── assets/
+│   │   ├── github-icon.svg
+│   │   ├── github-text.svg
+│   │   └── search-icon.svg
+│   ├── components/
+│   │   ├── ErrorMessage/
+│   │   ├── Header/
+│   │   ├── Layout/
+│   │   ├── Loading/
+│   │   ├── SearchBar/
+│   │   └── UserCard/
+│   ├── services/
+│   │   └── githubApi.ts
+│   ├── types/
+│   │   └── github.ts
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── eslint.config.js
+├── tsconfig.json
+└── vite.config.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Cada componente tem sua própria pasta com o `.tsx` e o `.module.css` correspondentes. A lógica de consumo da API fica isolada em `services/`, os tipos em `types/`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+### Como rodar
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+# Instalar dependências
+npm install
+
+# Rodar em modo de desenvolvimento
+npm run dev
+
+# Lint
+npm run lint
+
+# Format
+npm run format
 ```
+
+Após rodar o `dev`, acesse `http://localhost:5173`.
+
+### Funcionalidades
+
+- Busca de perfis do GitHub por nome de usuário
+- Exibição de foto, nome e bio do perfil
+- Tratamento diferenciado de erros:
+  - Perfil não encontrado (404)
+  - Limite de requisições atingido (403/429)
+  - Erro de conexão
+  - Erro genérico
+- Estado de loading com spinner animado
+- Suporte a tema claro via query param (`?theme=light`)
+- Layout fiel ao Figma (desktop 1440×810)
+
+### Design tokens
+
+As cores estão centralizadas como CSS custom properties no `index.css`. Apenas o `--color-page-bg` muda entre os temas — as demais cores são compartilhadas via `:root`.
+
+### Notas
+
+- O consumo da API usa `fetch` nativo, sem bibliotecas externas
+- Erros da API são encapsulados em uma classe `GitHubApiError` com códigos específicos, facilitando o tratamento na camada de UI
+- Os elementos decorativos (glows e grid de pontos) foram recriados via CSS puro para evitar imagens desnecessárias
