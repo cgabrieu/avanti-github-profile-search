@@ -10,11 +10,13 @@ document.documentElement.setAttribute('data-theme', getTheme());
 function App() {
   return (
     <main className={styles.page}>
-      <div className={styles.dots} />
       <div className={styles.glowRight} />
       <div className={styles.glowLeft} />
 
-      <section className={styles.panel}></section>
+      <div className={styles.panelWrapper}>
+        <div className={styles.dots} />
+        <section className={styles.panel}></section>
+      </div>
     </main>
   );
 }
