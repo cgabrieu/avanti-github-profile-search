@@ -46,3 +46,31 @@
   line-height: 20px;
   color: var(--color-black);
 }
+
+@media (max-width: 768px) {
+  .card {
+    width: 100%;
+    height: auto;
+    padding: 20px;
+  }
+
+  .content {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    gap: 16px;
+  }
+
+  .avatar {
+    width: 140px;
+    height: 140px;
+  }
+
+  .info {
+    width: 100%;
+    padding-top: 0;
+    text-align: center;
+    align-items: center;
+  }
+}

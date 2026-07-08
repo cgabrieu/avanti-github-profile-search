@@ -2,7 +2,7 @@
 
 Aplicação de busca de perfis do Github desenvolvida como teste técnico.
 
-🔗 **Demo:** [avanti-github.cgabrieu.online](https://avanti-github.cgabrieu.online)
+🔗 **Demo:** [avanti-github-profile-search.cgabrieu.online](https://avanti-github-profile-search.cgabrieu.online)
 
 ### Tecnologias
 
@@ -42,8 +42,6 @@ Aplicação de busca de perfis do Github desenvolvida como teste técnico.
 ├── tsconfig.json
 └── vite.config.ts
 ```
-
-Cada componente tem sua própria pasta com o `.tsx` e o `.module.css` correspondentes. A lógica de consumo da API fica isolada em `services/`, os tipos em `types/`.
 
 ### Como rodar
 
