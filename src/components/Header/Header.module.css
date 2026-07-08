@@ -1,0 +1,23 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+}
+
+.icon {
+  width: 58px;
+  height: 58px;
+}
+
+.title {
+  font-size: 60px;
+  font-weight: 600;
+  line-height: 82px;
+  color: var(--color-white);
+}
+
+.text {
+  width: 160px;
+  height: 45px;
+}

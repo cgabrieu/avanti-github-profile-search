@@ -1,4 +1,5 @@
 import styles from './App.module.css';
+import Header from './components/Header/Header';
 
 function getTheme(): string {
   const params = new URLSearchParams(window.location.search);
@@ -15,7 +16,10 @@ function App() {
 
       <div className={styles.panelWrapper}>
         <div className={styles.dots} />
-        <section className={styles.panel}></section>
+
+        <section className={styles.panel}>
+          <Header />
+        </section>
       </div>
     </main>
   );
