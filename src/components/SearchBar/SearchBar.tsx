@@ -31,7 +31,7 @@ function SearchBar({ onSearch, isLoading = false }: SearchBarProps) {
         autoComplete="off"
       />
       <button
-        className={`${styles.button} ${isDisabled ? styles.disabled : ''}`}
+        className={styles.button}
         type="submit"
         disabled={isDisabled}
         aria-label="Buscar perfil"

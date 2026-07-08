@@ -40,6 +40,6 @@
   cursor: pointer;
 }
 
-.disabled {
+.button:disabled {
   cursor: default;
 }
