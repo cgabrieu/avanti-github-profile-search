@@ -1,0 +1,67 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-page-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.dots {
+  position: absolute;
+  width: 239px;
+  height: 225px;
+  left: 550px;
+  top: 250px;
+  background-image: radial-gradient(
+    circle,
+    var(--color-dots) 2.5px,
+    transparent 2.5px
+  );
+  background-size: 14.5px 14px;
+  pointer-events: none;
+}
+
+.glowRight {
+  position: absolute;
+  width: 888px;
+  height: 888px;
+  right: 150px;
+  top: -100px;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 92, 255, 0.75) 0%,
+    rgba(0, 92, 255, 0.4) 24%,
+    rgba(0, 92, 255, 0.16) 46%,
+    rgba(0, 92, 255, 0.05) 60%,
+    rgba(0, 92, 255, 0) 72%
+  );
+  pointer-events: none;
+}
+
+.glowLeft {
+  position: absolute;
+  width: 674px;
+  height: 674px;
+  left: -415px;
+  top: 398px;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 92, 255, 0.8) 0%,
+    rgba(0, 92, 255, 0.45) 24%,
+    rgba(0, 92, 255, 0.18) 45%,
+    rgba(0, 92, 255, 0.06) 58%,
+    rgba(0, 92, 255, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.panel {
+  position: relative;
+  z-index: 1;
+  width: 1156px;
+  min-height: 537px;
+  background: var(--color-panel-bg);
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+}
