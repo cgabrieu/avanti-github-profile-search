@@ -1,4 +1,4 @@
-import styles from './App.module.css';
+import Layout from './components/Layout/Layout';
 import Header from './components/Header/Header';
 
 function getTheme(): string {
@@ -10,18 +10,9 @@ document.documentElement.setAttribute('data-theme', getTheme());
 
 function App() {
   return (
-    <main className={styles.page}>
-      <div className={styles.glowRight} />
-      <div className={styles.glowLeft} />
-
-      <div className={styles.panelWrapper}>
-        <div className={styles.dots} />
-
-        <section className={styles.panel}>
-          <Header />
-        </section>
-      </div>
-    </main>
+    <Layout>
+      <Header />
+    </Layout>
   );
 }
 
