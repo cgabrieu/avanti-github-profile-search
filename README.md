@@ -1,6 +1,6 @@
 ## Avanti - GitHub Profile Search take home
 
-Aplicação de busca de perfis do Github desenvolvida como teste técnico.
+Aplicação de busca de perfis do Github desenvolvida como teste técnico. Reproduz fielmente o layout do Figma com versões desktop e mobile.
 
 🔗 **Demo:** [avanti-github-profile-search.cgabrieu.online](https://avanti-github-profile-search.cgabrieu.online)
 
@@ -72,7 +72,8 @@ Após rodar o `dev`, acesse `http://localhost:5173`.
   - Erro genérico
 - Estado de loading com spinner animado
 - Suporte a tema claro via query param (`?theme=light`)
-- Layout fiel ao Figma (desktop 1440×810)
+- Layout responsivo (mobile < 768px)
+- Layout desktop fiel ao Figma
 
 ### Design tokens
 
